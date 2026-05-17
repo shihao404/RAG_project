@@ -1,0 +1,25 @@
+# 调用模型生成回答
+try:
+    print(f"发送包含图像的请求，消息内容包含 {image_count} 张图像和文本")
+    # 使用多模态生成服务
+    response = Generation.call(
+        model=model_vision.model_name,
+        messages=messages,
+        temperature=model_vision.temperature,
+        max_tokens=model_vision.max_tokens,
+        service="aigc/multimodal-generation"
+    )
+except Exception as e:
+    try:
+        # 使用文本生成服务
+        text_messages = [{"role": "user", "content": text_only_prompt}]
+        response = Generation.call(
+            model="qwen-turbo",  # 切换到纯文本模型
+            messages=text_messages,
+            temperature=model_vision.temperature,
+            max_tokens=model_vision.max_tokens,
+            service="aigc/text-generation"
+        )
+    except Exception as e:
+        print(f"无法生成回答: {e}")
+        response = None 

@@ -1,0 +1,72 @@
+# ===== Python 缓存文件 =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+ENV/
+
+# ===== Jupyter notebook 检查点 =====
+.ipynb_checkpoints/
+
+# ===== 操作系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== PyCharm 项目配置（强烈建议忽略） =====
+.idea/
+
+# ===== 日志文件 =====
+*.log
+
+# ===== 输出 / 中间文件 =====
+*.out
+*.tmp
+*.bak
+
+# ===== 模型文件、检查点、临时数据（可选）=====
+*.pt
+*.ckpt
+*.h5
+*.weights
+*.onnx
+*.pb
+
+# ===== PDF 或导出结果（如无需要版本管理也建议忽略）=====
+*.pdf
+*.xlsx
+*.csv
+
+# ===== 多媒体输出文件（图像/视频等）=====
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.avi
+
+# ===== 临时调试脚本或系统生成文件 =====
+*.swp
+*.swo
+*.~undo-tree~
+
+# ===== VS Code 兼容项（如果你偶尔用）=====
+.vscode/
+
+# sensitive files
+.env
+
+# local data and vector database
+data/
+models/
+chroma_db/
+notebook/
+
+# generated datasets / evaluation outputs
+*.jsonl
+rag_dataset.json
+rag_eval_*.json
